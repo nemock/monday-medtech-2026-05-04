@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Monday MedTech · Week of May 4, 2026 · Base Reality Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --navy: #1B2B4B;
+    --teal: #0D7377;
+    --cream: #F5F0EB;
+    --near-black: #1A1A1A;
+    --mid-grey: #666666;
+    --navy-elevated: #22335a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: var(--navy);
+    color: var(--cream);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 18px;
+    line-height: 1.7;
+    overflow: hidden;
+  }
+  .stage {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 120px 80px 320px;
+  }
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 120px 80px 320px;
+    opacity: 0;
+    transform: translateX(24px);
+    transition: opacity 480ms ease, transform 480ms ease;
+    pointer-events: none;
+  }
+  .slide.active {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+  }
+  .slide-inner { width: 100%; max-width: 1100px; }
+
+  h1.display {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(64px, 7vw, 120px);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    color: var(--cream);
+  }
+  h1.display .italic {
+    font-style: italic;
+    color: var(--teal);
+  }
+  h2.hl {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(52px, 5.6vw, 92px);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--cream);
+  }
+  h2.hl .italic { font-style: italic; color: var(--teal); }
+  p.lead {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(20px, 1.6vw, 26px);
+    line-height: 1.55;
+    color: rgba(245, 240, 235, 0.78);
+    max-width: 900px;
+    margin-top: 28px;
+  }
+  .eyebrow {
+    display: inline-block;
+    background: var(--teal);
+    color: var(--cream);
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 8px 14px;
+    border-radius: 999px;
+    margin-bottom: 32px;
+  }
+  .rule {
+    width: 96px;
+    height: 3px;
+    background: var(--teal);
+    margin: 28px 0 28px 0;
+  }
+  .meta {
+    font-size: 18px;
+    color: rgba(245, 240, 235, 0.65);
+    margin-top: 32px;
+    font-weight: 500;
+  }
+  .meta b {
+    color: var(--cream);
+    font-weight: 600;
+  }
+
+  .big-num {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(160px, 20vw, 340px);
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    color: var(--teal);
+  }
+  .big-num .unit {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: clamp(20px, 1.6vw, 28px);
+    color: var(--cream);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 18px;
+    line-height: 1.4;
+  }
+
+  .facts {
+    list-style: none;
+    margin-top: 16px;
+  }
+  .facts li {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(20px, 1.7vw, 28px);
+    color: var(--cream);
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(245, 240, 235, 0.12);
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+  }
+  .facts li:last-child { border-bottom: none; }
+  .facts .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--teal);
+    flex-shrink: 0;
+    transform: translateY(-4px);
+  }
+
+  .cta-block {
+    text-align: center;
+  }
+  .cta-url {
+    font-family: 'Fraunces', Georgia, serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: clamp(56px, 6vw, 96px);
+    color: var(--teal);
+    letter-spacing: -0.02em;
+  }
+  .cta-sub {
+    font-family: 'Inter', sans-serif;
+    font-size: 22px;
+    color: rgba(245, 240, 235, 0.7);
+    margin-top: 36px;
+    letter-spacing: 0.04em;
+  }
+
+  .chapters {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 280px;
+    background: rgba(0, 0, 0, 0.28);
+    border-right: 1px solid rgba(245, 240, 235, 0.08);
+    padding: 40px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    z-index: 5;
+  }
+  .chapters .brand {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 1.15;
+    color: var(--cream);
+    margin-bottom: 6px;
+  }
+  .chapters .brand .italic { font-style: italic; color: var(--teal); }
+  .chapters .wk {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(245, 240, 235, 0.55);
+    margin-bottom: 36px;
+  }
+  .chapters .chapter {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    color: rgba(245, 240, 235, 0.62);
+    transition: background 180ms ease, color 180ms ease;
+    user-select: none;
+    border-left: 3px solid transparent;
+  }
+  .chapters .chapter:hover {
+    color: var(--cream);
+    background: rgba(245, 240, 235, 0.04);
+  }
+  .chapters .chapter.active {
+    color: var(--cream);
+    background: rgba(13, 115, 119, 0.18);
+    border-left-color: var(--teal);
+    font-weight: 500;
+  }
+  .chapters .chapter .num {
+    font-variant-numeric: tabular-nums;
+    font-size: 12px;
+    color: rgba(245, 240, 235, 0.4);
+    letter-spacing: 0.06em;
+    font-weight: 500;
+    min-width: 26px;
+  }
+  .chapters .chapter.active .num { color: var(--teal); }
+
+  .counter {
+    position: fixed;
+    top: 28px;
+    right: 36px;
+    font-family: 'Inter', sans-serif;
+    font-variant-numeric: tabular-nums;
+    font-size: 15px;
+    letter-spacing: 0.1em;
+    color: rgba(245, 240, 235, 0.6);
+    z-index: 5;
+  }
+  .counter b { color: var(--cream); font-weight: 600; }
+
+  .footer-tag {
+    position: fixed;
+    bottom: 28px;
+    right: 36px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(245, 240, 235, 0.35);
+    z-index: 5;
+  }
+  .footer-tag .teal { color: var(--teal); }
+
+  .slide[data-kind="cover"] { text-align: left; }
+  .slide[data-kind="cover"] h1.display {
+    font-size: clamp(92px, 10vw, 180px);
+  }
+
+  .nav-hint {
+    position: fixed;
+    bottom: 28px;
+    left: 308px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(245, 240, 235, 0.3);
+    z-index: 5;
+  }
+  .nav-hint kbd {
+    display: inline-block;
+    padding: 2px 6px;
+    border: 1px solid rgba(245, 240, 235, 0.2);
+    border-radius: 3px;
+    margin: 0 2px;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+  }
+  body.idle .nav-hint,
+  body.idle .counter { opacity: 0; transition: opacity 600ms ease; }
+</style>
+</head>
+<body>
+
+<aside class="chapters" id="chapters">
+  <div class="brand">Monday <span class="italic">MedTech</span></div>
+  <div class="wk">Week of May 4, 2026</div>
+</aside>
+
+<div class="counter" id="counter"><b>1</b> / 12</div>
+
+<main class="stage" id="stage">
+
+  <!-- Chapter 1: Open -->
+  <section class="slide active" data-chapter="1" data-kind="cover">
+    <div class="slide-inner">
+      <span class="eyebrow">Monday MedTech · Week of May 4, 2026</span>
+      <h1 class="display">Three stories<br/><span class="italic">worth your attention.</span></h1>
+      <div class="rule"></div>
+      <p class="lead">Surgical robotics. High-technology medical devices. What actually cleared, what the market is doing, and what it tells you about where this field is heading.</p>
+    </div>
+  </section>
+
+  <section class="slide" data-chapter="1">
+    <div class="slide-inner">
+      <span class="eyebrow">This week</span>
+      <ul class="facts">
+        <li><span class="dot"></span><span><b>Zeta Surgical.</b> FDA 510(k) for the Zeta Navigation System with new Stylet and Bolt instruments. Cranial neurosurgery.</span></li>
+        <li><span class="dot"></span><span><b>Medtronic Stealth AXiS.</b> CE Mark for the integrated planning, navigation, and robotics platform. Spine and cranial.</span></li>
+        <li><span class="dot"></span><span><b>CMR Surgical.</b> 510(k) submitted for Versius Plus in benign gynecology. 45,000+ patients globally on Versius.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Chapter 2: Zeta Surgical -->
+  <section class="slide" data-chapter="2">
+    <div class="slide-inner">
+      <span class="eyebrow">FDA 510(k) clearance · May 1, 2026</span>
+      <h2 class="hl">Zeta Surgical <span class="italic">clears</span> FDA 510(k) for navigated cranial instruments.</h2>
+      <p class="meta"><b>Zeta Navigation System</b> · Zeta Stylet · Zeta Bolt · AI-driven cranial image guidance · Boston, MA</p>
+    </div>
+  </section>
+
+  <section class="slide" data-chapter="2">
+    <div class="slide-inner">
+      <span class="eyebrow">Why it matters</span>
+      <h2 class="hl">Cranial navigation is moving toward <span class="italic">bedside</span> speed.</h2>
+      <p class="lead">Zeta aligns preoperative CT or MRI to the patient using computer vision. Setup runs in minutes instead of the lengthy registration step on legacy stereotactic frames. The new clearance adds the Zeta Stylet and Zeta Bolt instruments, expanding the workflow into brain tumor biopsy, hydrocephalus shunting, and trigeminal neuralgia procedures.</p>
+    </div>
+  </section>
+
+  <section class="slide" data-chapter="2">
+    <div class="slide-inner" style="display:flex; align-items:center; gap:80px; flex-wrap:wrap;">
+      <div style="flex: 0 0 auto;">
+        <span class="big-num">3<span class="unit">New cranial indications<br/>biopsy · hydrocephalus · trigeminal neuralgia</span></span>
+      </div>
+      <div style="flex: 1 1 340px; max-width: 520px;">
+        <p class="lead" style="color: var(--cream); font-size: clamp(20px, 1.6vw, 28px);">Class II stereotaxic instrument. Computer-assisted, real-time image guidance. Indicated for spatial positioning of neurosurgical instruments at the point of care.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chapter 3: Medtronic Stealth AXiS -->
+  <section class="slide" data-chapter="3">
+    <div class="slide-inner">
+      <span class="eyebrow">CE Mark · Apr 28, 2026</span>
+      <h2 class="hl">Medtronic Stealth AXiS <span class="italic">earns</span> CE Mark for spine and cranial surgery.</h2>
+      <p class="meta"><b>Planning + navigation + robotics</b> · LiveAlign segmental tracking · Part of the AiBLE ecosystem · U.S. cleared in February 2026</p>
+    </div>
+  </section>
+
+  <section class="slide" data-chapter="3">
+    <div class="slide-inner">
+      <span class="eyebrow">What is in the box</span>
+      <ul class="facts">
+        <li><span class="dot"></span><span><b>One platform.</b> Preoperative planning, intraoperative navigation, and robotic guidance behind a single console.</span></li>
+        <li><span class="dot"></span><span><b>LiveAlign segmental tracking.</b> Surgeons see anatomical motion and patient alignment in real time during spine cases.</span></li>
+        <li><span class="dot"></span><span><b>AI-driven workflow.</b> Plan, execute, document. Connected to Medtronic's broader AiBLE ecosystem across the surgical care path.</span></li>
+        <li><span class="dot"></span><span><b>Europe rollout begins.</b> FDA clearance for the U.S. came earlier this year. CE Mark unlocks European hospitals.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" data-chapter="3">
+    <div class="slide-inner">
+      <h2 class="hl">The category Medtronic is defending is <span class="italic">integrated</span> spine.</h2>
+      <p class="lead">Globus Medical and others have built robotics-only or navigation-only systems. Stealth AXiS is the bet that hospitals want one console doing all three jobs, with the data flowing through one ecosystem. CE Mark is the first proof point outside the U.S. that the bet scales internationally.</p>
+    </div>
+  </section>
+
+  <!-- Chapter 4: CMR Surgical -->
+  <section class="slide" data-chapter="4">
+    <div class="slide-inner">
+      <span class="eyebrow">FDA 510(k) submission · Apr 29, 2026</span>
+      <h2 class="hl">CMR Surgical <span class="italic">files</span> Versius Plus 510(k) for benign gynecology.</h2>
+      <p class="meta"><b>Cambridge, UK</b> · Hysterectomy, oophorectomy, salpingectomy · 45,000+ patients on Versius globally · Investigational in the U.S. for these indications</p>
+    </div>
+  </section>
+
+  <section class="slide" data-chapter="4">
+    <div class="slide-inner" style="display:flex; align-items:center; gap:80px; flex-wrap:wrap;">
+      <div style="flex: 0 0 auto;">
+        <span class="big-num">45K<span class="unit">Patients treated on Versius<br/>globally to date</span></span>
+      </div>
+      <div style="flex: 1 1 340px; max-width: 520px;">
+        <p class="lead" style="color: var(--cream); font-size: clamp(20px, 1.6vw, 28px);">Versius Plus was cleared in the U.S. for cholecystectomy in December 2025. Gynecology is the second U.S. indication on the docket. Outside the U.S., gynecology is already a top procedural category for the Versius platform.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-chapter="4">
+    <div class="slide-inner">
+      <span class="eyebrow">What this filing actually says</span>
+      <ul class="facts">
+        <li><span class="dot"></span><span><b>Indications sought.</b> Total hysterectomy and other benign gynecologic procedures including oophorectomy and salpingectomy.</span></li>
+        <li><span class="dot"></span><span><b>Versius Plus features.</b> vLimeLite near-infrared fluorescence imaging. Ultrasonic dissector. Connection to CMR's digital data platform.</span></li>
+        <li><span class="dot"></span><span><b>Where this lands.</b> Hysterectomy is one of the highest-volume gynecologic procedures in the U.S. A CMR clearance widens the addressable market beyond cholecystectomy.</span></li>
+        <li><span class="dot"></span><span><em style="color:var(--teal); font-style:italic;">Investigational in the U.S. for these procedures.</em> No promotional claims until FDA action.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Chapter 5: Pattern -->
+  <section class="slide" data-chapter="5">
+    <div class="slide-inner">
+      <span class="eyebrow">What the week tells us</span>
+      <h2 class="hl">Three companies, three different <span class="italic">regulatory</span> moves.</h2>
+      <p class="lead">A new clearance at the bedside scale. A CE Mark expanding a platform internationally. A 510(k) submission positioning a robot against the largest gynecology procedure category in the U.S. Each move is a different point on the same product lifecycle.</p>
+    </div>
+  </section>
+
+  <section class="slide" data-chapter="5">
+    <div class="slide-inner">
+      <h2 class="hl">Regulatory strategy is the <span class="italic">timeline</span> of a medtech business.</h2>
+      <p class="lead">Zeta is layering instruments onto a cleared platform. Medtronic is reusing one development track for two regulatory regimes. CMR is expanding indications from cholecystectomy outward. None of these submissions started in 2026. They started two to four years ago. The decisions you make this quarter set up filings in 2028.</p>
+    </div>
+  </section>
+
+  <!-- Chapter 6: CTA -->
+  <section class="slide" data-chapter="6">
+    <div class="slide-inner cta-block">
+      <h2 class="hl" style="text-align:center;">Scaling a medtech company is not the same as <span class="italic">building one.</span></h2>
+      <div class="rule" style="margin: 40px auto;"></div>
+      <div class="cta-url">baserealitygroup.com</div>
+      <div class="cta-sub">Base Reality Group · Dave Saunders · Fifteen years in surgical robotics</div>
+    </div>
+  </section>
+
+</main>
+
+<div class="footer-tag">Base Reality Group <span class="teal">·</span> Monday MedTech</div>
+<div class="nav-hint">Use <kbd>&larr;</kbd> <kbd>&rarr;</kbd> to navigate · <kbd>F</kbd> fullscreen</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const counter = document.getElementById('counter');
+  const chaptersEl = document.getElementById('chapters');
+
+  const CHAPTERS = [
+    { num: '01', name: 'Open' },
+    { num: '02', name: 'Zeta Surgical' },
+    { num: '03', name: 'Medtronic Stealth AXiS' },
+    { num: '04', name: 'CMR Surgical' },
+    { num: '05', name: 'Pattern of the week' },
+    { num: '06', name: 'Close' },
+  ];
+
+  CHAPTERS.forEach((ch, idx) => {
+    const el = document.createElement('div');
+    el.className = 'chapter';
+    el.dataset.chapter = String(idx + 1);
+    el.innerHTML = `<span class="num">${ch.num}</span><span>${ch.name}</span>`;
+    el.addEventListener('click', () => {
+      const first = slides.findIndex(s => s.dataset.chapter === String(idx + 1));
+      if (first >= 0) goTo(first);
+    });
+    chaptersEl.appendChild(el);
+  });
+
+  let current = 0;
+
+  function render() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    counter.innerHTML = `<b>${current + 1}</b> / ${slides.length}`;
+    const activeCh = slides[current].dataset.chapter;
+    document.querySelectorAll('.chapters .chapter').forEach(el => {
+      el.classList.toggle('active', el.dataset.chapter === activeCh);
+    });
+  }
+
+  function goTo(i) {
+    current = Math.max(0, Math.min(slides.length - 1, i));
+    render();
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+      e.preventDefault();
+      goTo(current + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      goTo(current - 1);
+    } else if (e.key === 'Home') {
+      goTo(0);
+    } else if (e.key === 'End') {
+      goTo(slides.length - 1);
+    } else if (e.key === 'f' || e.key === 'F') {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+      else document.exitFullscreen();
+    }
+  });
+
+  let idleTimer;
+  function wake() {
+    document.body.classList.remove('idle');
+    document.body.style.cursor = '';
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(() => {
+      document.body.classList.add('idle');
+      document.body.style.cursor = 'none';
+    }, 3200);
+  }
+  ['mousemove','keydown','click'].forEach(ev => document.addEventListener(ev, wake));
+  wake();
+
+  render();
+</script>
+</body>
+</html>
